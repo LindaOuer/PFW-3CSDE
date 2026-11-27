@@ -20,6 +20,27 @@ class Utilisateur(AbstractUser):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
+    def save(self, *args, **kwargs):
+        
+        # Générer automatiquement l'identifiant de l'utilisateur si ce n'est pas fourni
+        if not self.user_id:
+            self.user_id = self._generate_user()
+        self.full_clean()
+        return super().save(*args, **kwargs)
+    
+    @classmethod
+    def _generate_user(cls):
+        from django.utils import timezone
+        annee = timezone.now().strftime('%y')
+        prefixe = f"{annee}USER"
+        dernier = cls.objects.filter(user_id__startswith=prefixe).order_by('-user_id').first()
+        
+        compteur = int(dernier.user_id[-2:]) + 1 if dernier else 1
+        
+        if compteur > 99:
+            raise ValidationError("Le compteur a dépassé la limite de 99 pour l'année en cours")
+        
+        return f"{prefixe}{compteur:02d}"
 
 class Entreprise(models.Model):
     raison_sociale = models.CharField(max_length=100, unique=True)
@@ -32,4 +53,4 @@ class Entreprise(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
-gerant = models.OneToOneField(Utilisateur, on_delete=models.CASCADE, related_name='entreprise')
+    gerant = models.OneToOneField(Utilisateur, on_delete=models.CASCADE, related_name='entreprise')
