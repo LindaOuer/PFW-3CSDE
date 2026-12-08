@@ -1,0 +1,21 @@
+
+<table border="1">
+    <tr>
+        <td>Raison Sociale</td>
+        <td>Matricule Fiscale</td>
+        <td>Type</td>
+        <td>Adresse</td>
+        <td>Actions</td>
+    </tr>
+{% for e in entreprises %}
+    <tr>
+        <td>{{ e.raison_sociale }}</td>
+        <td>{{ e.matricule_fiscale }}</td>
+        <td>{{ e.type_entreprise }}</td>
+        <td>{{ e.adresse }}</td>
+        <td>
+            <a href="{% url 'EntrepriseApp:details' identifiant=e.id %}">Details</a>
+        </td>
+    </tr>
+{% endfor %}
+</table>

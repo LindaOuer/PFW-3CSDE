@@ -1,0 +1,6 @@
+<h1>{{ entreprise.raison_sociale }}</h1>
+<p>Matricule Fiscale: {{ entreprise.matricule_fiscale }}</p>
+<p>Type: {{ entreprise.type_entreprise }}</p>
+<p>Adresse: {{ entreprise.adresse }}</p>
+
+<a href="{% url 'EntrepriseApp:list' %}">Back to List</a>
