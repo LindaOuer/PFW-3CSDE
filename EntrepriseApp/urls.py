@@ -1,6 +1,13 @@
 from django.urls import path
 
-from .views import home, welcome, entreprises_list, entreprise_details
+from .views import (
+    entreprise_delete,
+    entreprise_details,
+    entreprises_list,
+    home,
+    welcome,
+    EntrepriseList
+)
 
 app_name = 'EntrepriseApp'
 
@@ -9,4 +16,6 @@ urlpatterns = [
     path('', home, name='home'),
     path('list/', entreprises_list, name='list'),
     path('details/<int:identifiant>/', entreprise_details, name='details'),
+    path('delete/<int:id>/', entreprise_delete, name='delete'),
+    path('listview/', EntrepriseList.as_view(), name='listview'),
 ]

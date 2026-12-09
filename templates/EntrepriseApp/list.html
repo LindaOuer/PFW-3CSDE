@@ -15,6 +15,8 @@
         <td>{{ e.adresse }}</td>
         <td>
             <a href="{% url 'EntrepriseApp:details' identifiant=e.id %}">Details</a>
+            <br>
+            <a href="{% url 'EntrepriseApp:delete' id=e.id %}">Delete</a>
         </td>
     </tr>
 {% endfor %}

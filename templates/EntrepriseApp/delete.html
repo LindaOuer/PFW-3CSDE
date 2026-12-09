@@ -1,0 +1,7 @@
+<form method="POST">
+    {% csrf_token %}
+<h2>Are you sure you want to delete {{ entreprise.raison_sociale }}?</h2>
+<button type="submit">Yes, delete</button>
+<a href='{% url 'EntrepriseApp:list' %}'>Cancel</a>
+
+</form>
