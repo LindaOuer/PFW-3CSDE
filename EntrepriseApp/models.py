@@ -44,10 +44,11 @@ class Utilisateur(AbstractUser):
 
 class Entreprise(models.Model):
     raison_sociale = models.CharField(max_length=100, unique=True)
-    matricule_fiscale = models.CharField(max_length=17, unique=True, validators=[
-        MinLengthValidator(17, message="Le matricule fiscale doit contenir exactement 17 caractères."), 
-        RegexValidator(r'^\d{7}[/-]?[A-Za-z][/-]?[ABDNPEabdnpe][/-]?[MPCNEmpcne][/-]?\d{3}$', message="Le matricule fiscale doit contenir exactement 17 chiffres.")
-    ])
+    matricule_fiscale = models.CharField(max_length=17, unique=True)
+    # validators=[
+    #     MinLengthValidator(17, message="Le matricule fiscale doit contenir exactement 17 caractères."), 
+    #     RegexValidator(r'^\d{7}[/-]?[A-Za-z][/-]?[ABDNPEabdnpe][/-]?[MPCNEmpcne][/-]?\d{3}$', message="Le matricule fiscale doit contenir exactement 17 chiffres.")
+    # ])
     adresse = models.TextField(validators=[MinLengthValidator(20, message="L'adresse doit contenir au moins 20 caractères.")])
     type_entreprise = models.CharField(choices=[('ch', 'Chargeur'), ('tr', 'Transporteur')], max_length=5, default='ch')
     created_at = models.DateTimeField(auto_now_add=True)

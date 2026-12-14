@@ -1,0 +1,13 @@
+<h2>Entreprise 
+    {% if form.instance.pk %}
+    Edit
+    {% else %}
+    Add
+    {% endif %} 
+    Form </h2>
+<form method = "POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type = "submit" value = "Save">
+    <a href="{% url 'EntrepriseApp:listview' %}">Cancel</a>
+</form>

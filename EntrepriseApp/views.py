@@ -1,10 +1,21 @@
-from django.http import HttpResponse
+# from django.http import HttpResponse
 from django.shortcuts import redirect, render
+from django.views.generic import CreateView, ListView
 
+from .forms import EntrepriseForm
 from .models import Entreprise
-from django.views.generic import ListView
+
 
 # Create your views here.
+class EntrepriseCreateView(CreateView):
+    model = Entreprise
+    template_name = 'EntrepriseApp/forms.html'
+    # fields = '__all__'
+    form_class = EntrepriseForm
+    success_url = 'EntrepriseApp:list'  # Rediriger vers la liste des entreprises après la création
+
+
+
 class EntrepriseList(ListView):
     model = Entreprise
     template_name = 'EntrepriseApp/list.html'
