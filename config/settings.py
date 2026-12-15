@@ -126,3 +126,7 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'EntrepriseApp.Utilisateur'
+
+LOGIN_REDIRECT_URL = '/entreprises/'  # Rediriger vers la liste des entreprises après la connexion
+LOGOUT_REDIRECT_URL = '/account/login/'  # Rediriger vers la page de connexion après la déconnexion
+LOGIN_URL = '/account/login/'  # URL de la page de connexion

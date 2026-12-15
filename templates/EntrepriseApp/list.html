@@ -1,23 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Entreprises{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Entreprises List</h2>
+  <a href="{% url 'EntrepriseApp:create' %}" class="btn btn-solid theme-primary">Create New Entreprise</a>
+</div>
 
-<table border="1">
-    <tr>
-        <td>Raison Sociale</td>
-        <td>Matricule Fiscale</td>
-        <td>Type</td>
-        <td>Adresse</td>
-        <td>Actions</td>
-    </tr>
-{% for e in entreprises %}
-    <tr>
-        <td>{{ e.raison_sociale }}</td>
-        <td>{{ e.matricule_fiscale }}</td>
-        <td>{{ e.type_entreprise }}</td>
-        <td>{{ e.adresse }}</td>
-        <td>
-            <a href="{% url 'EntrepriseApp:details' identifiant=e.id %}">Details</a>
-            <br>
-            <a href="{% url 'EntrepriseApp:delete' id=e.id %}">Delete</a>
-        </td>
-    </tr>
-{% endfor %}
-</table>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Raison Sociale</th>
+          <th>Matricule Fiscale</th>
+          <th>Type</th>
+          <th>Adresse</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in entreprises %}
+        <tr>
+          <td class="fw-semibold">{{ e.raison_sociale }}</td>
+          <td class="font-monospace">{{ e.matricule_fiscale }}</td>
+          <td><span class="badge theme-secondary">{{ e.type_entreprise }}</span></td>
+          <td>{{ e.adresse }}</td>
+          <td class="text-end text-nowrap">
+            <a href="{% url 'EntrepriseApp:details' identifiant=e.id %}" class="btn btn-sm btn-outline theme-info">Details</a>
+            <a href="{% url 'EntrepriseApp:update' identifiant=e.id %}" class="btn btn-sm btn-outline theme-warning">Update</a>
+            <a href="{% url 'EntrepriseApp:delete' id=e.id %}" class="btn btn-sm btn-outline theme-danger">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center fg-3 py-4">No entreprises yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

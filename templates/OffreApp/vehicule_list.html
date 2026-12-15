@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Véhicules{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Véhicules List</h2>
+  <a href="{% url 'OffreApp:vehicule_create' %}" class="btn btn-solid theme-primary">Create New Véhicule</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Matricule</th>
+          <th>Type</th>
+          <th>Capacité (Kg)</th>
+          <th>Disponible</th>
+          <th>Entreprise</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in vehicules %}
+        <tr>
+          <td class="font-monospace">{{ v.matricule }}</td>
+          <td>{{ v.get_typevehicule_display }}</td>
+          <td>{{ v.capacite_Kg }}</td>
+          <td>
+            {% if v.disponible %}<span class="badge theme-success">Oui</span>{% else %}<span class="badge theme-danger">Non</span>{% endif %}
+          </td>
+          <td>{{ v.entreprise }}</td>
+          <td class="text-end text-nowrap">
+            <a href="{% url 'OffreApp:vehicule_details' pk=v.pk %}" class="btn btn-sm btn-outline theme-info">Details</a>
+            <a href="{% url 'OffreApp:vehicule_update' pk=v.pk %}" class="btn btn-sm btn-outline theme-warning">Update</a>
+            <a href="{% url 'OffreApp:vehicule_delete' pk=v.pk %}" class="btn btn-sm btn-outline theme-danger">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center fg-3 py-4">No véhicules yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

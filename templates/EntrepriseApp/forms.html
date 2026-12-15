@@ -1,13 +1,19 @@
-<h2>Entreprise 
-    {% if form.instance.pk %}
-    Edit
-    {% else %}
-    Add
-    {% endif %} 
-    Form </h2>
-<form method = "POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <input type = "submit" value = "Save">
-    <a href="{% url 'EntrepriseApp:listview' %}">Cancel</a>
-</form>
+{% extends 'base.html' %}
+{% block title %}Entreprise form{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-header">
+    <h2 class="mb-0">Entreprise {% if form.instance.pk %}Edit{% else %}Add{% endif %} Form</h2>
+  </div>
+  <div class="card-body">
+    <form method="POST">
+      {% csrf_token %}
+      {% include 'includes/form_fields.html' %}
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-solid theme-primary">Save</button>
+        <a href="{% url 'EntrepriseApp:listview' %}" class="btn btn-outline theme-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}3CSDE{% endblock %}</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body class="bg-1">
+    <header class="navbar navbar-expand bg-body border-bottom shadow-sm mb-4">
+      <nav class="container">
+        <a class="navbar-brand fw-semibold" href="{% url 'EntrepriseApp:home' %}">3CSDE</a>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'EntrepriseApp:list' %}">Entreprises</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'OffreApp:list' %}">Offres</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'ExpeditionApp:list' %}">Expéditions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'OffreApp:vehicule_list' %}">Véhicules</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container pb-5">
+      {% block content %}{% endblock %}
+    </main>
+
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

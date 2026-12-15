@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ expedition.reference }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-header">
+    <h2 class="mb-0">Expédition {{ expedition.reference }}</h2>
+  </div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item"><span class="fg-3">Trajet:</span> {{ expedition.ville_depart }} → {{ expedition.ville_arrivee }}</li>
+    <li class="list-group-item"><span class="fg-3">Date souhaitée:</span> {{ expedition.date_souhaitee }}</li>
+    <li class="list-group-item"><span class="fg-3">Poids (Kg):</span> {{ expedition.poids_Kg }}</li>
+    <li class="list-group-item"><span class="fg-3">Status:</span> {{ expedition.get_status_display }}</li>
+    <li class="list-group-item"><span class="fg-3">Entreprise:</span> {{ expedition.entreprise }}</li>
+    <li class="list-group-item"><span class="fg-3">Description:</span> {{ expedition.description|linebreaksbr }}</li>
+  </ul>
+  <div class="card-footer d-flex gap-2">
+    <a href="{% url 'ExpeditionApp:list' %}" class="btn btn-outline theme-secondary">Back to List</a>
+    <a href="{% url 'ExpeditionApp:update' pk=expedition.pk %}" class="btn btn-outline theme-warning">Update</a>
+  </div>
+</div>
+{% endblock %}

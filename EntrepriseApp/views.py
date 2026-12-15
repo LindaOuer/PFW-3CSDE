@@ -1,6 +1,7 @@
 # from django.http import HttpResponse
 from django.shortcuts import redirect, render
-from django.views.generic import CreateView, ListView
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, ListView, UpdateView
 
 from .forms import EntrepriseForm
 from .models import Entreprise
@@ -12,9 +13,18 @@ class EntrepriseCreateView(CreateView):
     template_name = 'EntrepriseApp/forms.html'
     # fields = '__all__'
     form_class = EntrepriseForm
-    success_url = 'EntrepriseApp:list'  # Rediriger vers la liste des entreprises après la création
+    success_url = reverse_lazy('EntrepriseApp:list')  # Rediriger vers la liste des entreprises après la création
 
 
+class EntrepriseUpdateView(UpdateView):
+    model = Entreprise
+    template_name = 'EntrepriseApp/forms.html'
+    form_class = EntrepriseForm
+    success_url = reverse_lazy('EntrepriseApp:list')  # Rediriger vers la liste des entreprises après la mise à jour
+
+    def get_object(self, queryset=None):
+        identifiant = self.kwargs.get('identifiant')
+        return Entreprise.objects.get(id=identifiant)
 
 class EntrepriseList(ListView):
     model = Entreprise

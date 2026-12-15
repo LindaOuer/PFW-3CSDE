@@ -1,7 +1,16 @@
-<form method="POST">
-    {% csrf_token %}
-<h2>Are you sure you want to delete {{ entreprise.raison_sociale }}?</h2>
-<button type="submit">Yes, delete</button>
-<a href='{% url 'EntrepriseApp:list' %}'>Cancel</a>
-
-</form>
+{% extends 'base.html' %}
+{% block title %}Delete {{ entreprise.raison_sociale }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="POST">
+      {% csrf_token %}
+      <h2 class="mb-4">Are you sure you want to delete {{ entreprise.raison_sociale }}?</h2>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-solid theme-danger">Yes, delete</button>
+        <a href="{% url 'EntrepriseApp:list' %}" class="btn btn-outline theme-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
